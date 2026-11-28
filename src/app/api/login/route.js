@@ -12,6 +12,13 @@ export async function POST(req) {
       return NextResponse.json({ message: 'Email dan password wajib diisi' }, { status: 400 })
     }
 
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      return NextResponse.json(
+        { message: 'Environment Variables Supabase belum dipasang di server/Vercel.' },
+        { status: 500 }
+      )
+    }
+
     // Login via Supabase Auth
     const { data, error } = await supabase.auth.signInWithPassword({
       email,

@@ -39,7 +39,7 @@ export function PortfolioProvider({ children }) {
   useEffect(() => {
     let active = true
 
-    fetch('/api/portfolio')
+    fetch('/api/portfolio', { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Gagal memuat data dari Supabase')
         return res.json()

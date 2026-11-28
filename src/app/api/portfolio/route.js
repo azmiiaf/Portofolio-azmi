@@ -126,16 +126,25 @@ export async function GET() {
       stack.push({ category: 'Keahlian Utama', items: skills })
     }
 
-    return NextResponse.json({
-      site,
-      projects,
-      moreProjects,
-      certificates,
-      experience,
-      stack,
-      services: defaultServices,
-      education: eduList,
-    })
+    return NextResponse.json(
+      {
+        site,
+        projects,
+        moreProjects,
+        certificates,
+        experience,
+        stack,
+        services: defaultServices,
+        education: eduList,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+          Pragma: 'no-cache',
+          Expires: '0',
+        },
+      }
+    )
   } catch (err) {
     return NextResponse.json(
       { error: 'Gagal mengambil data portofolio dari Supabase', details: err.message },
