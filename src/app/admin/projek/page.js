@@ -5,7 +5,8 @@ const fields = [
   { name: 'title', label: 'Judul Projek', required: true, placeholder: 'TaskCo' },
   { name: 'type', label: 'Tipe', required: true, placeholder: 'Website' },
   { name: 'tags', label: 'Tags', type: 'array', placeholder: 'React, Tailwind CSS, Supabase' },
-  { name: 'link', label: 'URL Projek', placeholder: 'https://...' },
+  { name: 'link', label: 'URL Live Web (Opsional)', placeholder: 'https://...' },
+  { name: 'github_url', label: 'URL GitHub Repo (Opsional)', placeholder: 'https://github.com/...' },
   { name: 'year', label: 'Tahun', type: 'number', placeholder: '2026' },
   {
     name: 'image_url',

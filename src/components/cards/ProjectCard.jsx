@@ -1,8 +1,14 @@
 import Chip from '../../components/ui/Chip'
 import SafeImage from '../../components/ui/SafeImage'
 
+const isValidUrl = (url) => typeof url === 'string' && url.trim() !== '' && url.trim() !== '#'
+
 export default function ProjectCard({ project, index, style }) {
   const initialRotate = index % 2 === 0 ? -3 : 3
+  const liveUrl = project.link
+  const githubUrl = project.githubUrl || project.github_url
+  const hasLive = isValidUrl(liveUrl)
+  const hasGithub = isValidUrl(githubUrl)
 
   return (
     <article
@@ -29,14 +35,30 @@ export default function ProjectCard({ project, index, style }) {
           {(project.tags || []).map((t) => (
             <Chip key={t}>{t}</Chip>
           ))}
-          <a
-            href={project.link || '#'}
-            target={!project.link || project.link === '#' ? undefined : '_blank'}
-            onClick={(e) => (!project.link || project.link === '#') && e.preventDefault()}
-            className="ml-auto font-mono text-sm font-bold underline hover:text-base duration-100"
-          >
-            Lihat ↗
-          </a>
+          {(hasGithub || hasLive) && (
+            <div className="ml-auto flex items-center gap-3">
+              {hasGithub && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-sm font-bold underline underline-offset-4 hover:opacity-75 transition-opacity"
+                >
+                  GitHub ↗
+                </a>
+              )}
+              {hasLive && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-sm font-bold underline underline-offset-4 hover:opacity-75 transition-opacity"
+                >
+                  Live ↗
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

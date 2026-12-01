@@ -90,7 +90,8 @@ export async function GET() {
       tags: Array.isArray(p.tags) ? p.tags : [],
       year: p.year ? String(p.year) : '2026',
       image: p.image_url || `/images/project-${(i % 5) + 1}.png`,
-      link: p.link || '#',
+      link: p.link || '',
+      githubUrl: p.github_url || '',
     }))
 
     const projects = formattedProjects.slice(0, 3)
@@ -116,15 +117,34 @@ export async function GET() {
       ? profile.skills
       : ['React', 'Next.js', 'Tailwind CSS', 'JavaScript', 'Node.js', 'Express.js', 'Supabase', 'Git']
 
-    const stack = [
-      { category: 'Front-end', items: skills.filter((s) => ['React', 'Next.js', 'Tailwind CSS', 'JavaScript', 'HTML', 'CSS', 'Vite', 'React JS', 'Flutter'].includes(s)) },
-      { category: 'Back-end & Database', items: skills.filter((s) => ['Node.js', 'Express.js', 'Supabase', 'MySQL', 'Prisma', 'PHP', 'Laravel', 'REST API', 'Node JS', 'Express JS'].includes(s)) },
-      { category: 'Tools & Ekosistem', items: skills.filter((s) => ['Git', 'GitHub', 'Vercel', 'Postman', 'VS Code'].includes(s)) },
-    ].filter((g) => g.items.length > 0)
+    const frontendSet = new Set([
+      'react', 'react js', 'reactjs', 'next.js', 'nextjs', 'tailwind css', 'tailwindcss',
+      'javascript', 'typescript', 'html', 'css', 'vite', 'flutter', 'vue', 'vue.js',
+      'svelte', 'astro', 'redux', 'bootstrap', 'sass', 'scss', 'framer motion',
+    ])
+    const backendSet = new Set([
+      'node.js', 'node js', 'nodejs', 'express.js', 'express js', 'expressjs',
+      'supabase', 'mysql', 'postgresql', 'postgres', 'mongodb', 'firebase',
+      'prisma', 'php', 'laravel', 'rest api', 'graphql', 'python', 'django',
+      'go', 'golang', 'java', 'spring', 'docker', 'redis',
+    ])
 
-    if (stack.length === 0) {
-      stack.push({ category: 'Keahlian Utama', items: skills })
+    const frontendItems = []
+    const backendItems = []
+    const otherItems = []
+
+    for (const skill of skills) {
+      const normalized = String(skill).trim().toLowerCase()
+      if (frontendSet.has(normalized)) frontendItems.push(skill)
+      else if (backendSet.has(normalized)) backendItems.push(skill)
+      else otherItems.push(skill)
     }
+
+    const stack = [
+      { category: 'Front-end', items: frontendItems },
+      { category: 'Back-end & Database', items: backendItems },
+      { category: 'Tools & Ekosistem', items: otherItems },
+    ].filter((g) => g.items.length > 0)
 
     return NextResponse.json(
       {
